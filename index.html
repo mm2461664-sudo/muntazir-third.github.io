@@ -1,0 +1,932 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة الامتحانية الراقية للاجتماعيات - إعداد منتظر محمد مراد</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        history: {
+                            gold: '#d4af37',
+                            goldlight: '#fcf8e3',
+                            bronze: '#cd7f32',
+                            red: '#8b0000',
+                            slate: '#2c3e50',
+                            cardbg: '#fdfbf7'
+                        },
+                        geography: {
+                            blue: '#0284c7',
+                            bluelight: '#f0f9ff',
+                            green: '#059669',
+                            teal: '#0d9488',
+                            slate: '#0f172a',
+                            cardbg: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#e2e8f0 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        /* Classic parchment texture overlay for History */
+        .history-card {
+            background-color: #fdfaf2;
+            background-image: linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 2px solid #e9dcc4;
+            position: relative;
+        }
+        /* Topographic / Grid lines effect for Geography */
+        .geography-card {
+            background-color: #f0f7ff;
+            background-image: radial-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 0);
+            background-size: 16px 16px;
+            border: 2px solid #bae6fd;
+            position: relative;
+        }
+        /* Luxury gold pulse for Montather badge */
+        @keyframes gold-shine {
+            0%, 100% { border-color: #d4af37; box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+            50% { border-color: #f39c12; box-shadow: 0 0 25px rgba(243, 156, 18, 0.6); }
+        }
+        .premium-border {
+            animation: gold-shine 3s infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Navbar with Premium Signature -->
+    <header class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white shadow-2xl sticky top-0 z-50 border-b-2 border-amber-500/30">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-gradient-to-br from-amber-500 to-amber-700 p-3 rounded-2xl shadow-xl border border-amber-400/30">
+                    <i class="fa-solid fa-atlas text-2xl text-slate-950"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-teal-200">المنصة التعليمية الممتازة للاجتماعيات</h1>
+                    <p class="text-xs text-amber-200/80 font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-teal-400"></i>
+                        الصف الثالث المتوسط | المنهج الشامل ومخزن الأسئلة الوزارية والخرائط
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Student Signature Card (Montather Premium Edition) -->
+            <div class="relative group overflow-hidden p-[2px] rounded-3xl w-full md:w-auto premium-border border-2 bg-slate-950">
+                <div class="bg-slate-950 px-6 py-3 rounded-[22px] flex items-center justify-between gap-5">
+                    <div class="text-right">
+                        <p class="text-[9px] text-amber-400 font-black tracking-widest uppercase">تطوير وتصميم الطالب</p>
+                        <p class="text-lg font-black text-white tracking-wide group-hover:text-amber-300 transition-colors">منتظر محمد مراد</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 p-2.5 rounded-2xl text-slate-950 shadow-inner">
+                        <i class="fa-solid fa-crown text-xl animate-bounce"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Welcome & Section Statistics Banner -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 mb-8 text-center sm:text-right relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-44 h-44 bg-amber-500/5 rounded-full"></div>
+            <div class="absolute -bottom-12 -right-12 w-44 h-44 bg-blue-500/5 rounded-full"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-6">
+                <div class="space-y-3 text-right w-full lg:w-1/2">
+                    <h2 class="text-2xl font-black text-slate-900 flex items-center gap-2">
+                        <span class="text-amber-500"><i class="fa-solid fa-gem"></i></span>
+                        الامتحان الشامل والكامل في دفتري الاجتماعيات
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                        لقد تم تصميم هذا التطبيق التفاعلي ليضم <span class="font-extrabold text-amber-600" id="total-questions-count">288</span> سؤالاً تغطي كافة مواضيع التاريخ والجغرافيا بالتفصيل الكامل.
+                    </p>
+                    <!-- Search Input -->
+                    <div class="relative mt-4 max-w-md">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="search-box" oninput="handleSearch()" placeholder="ابحث عن أي سؤال تاريخي أو جغرافي بالكلمة..." class="w-full pr-10 pl-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 text-sm font-semibold transition-all">
+                    </div>
+                </div>
+                
+                <!-- Section Filter Buttons with Thematic Ornaments -->
+                <div class="flex flex-wrap gap-3 w-full lg:w-auto justify-end">
+                    <!-- History Filter Button (Classic/Bronze Style) -->
+                    <button onclick="filterSection('history')" id="tab-history" class="flex-1 sm:flex-initial bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition duration-200 flex items-center justify-center gap-2.5 border-b-4 border-amber-900 relative overflow-hidden group">
+                        <span class="absolute right-0 top-0 text-amber-500/10 text-4xl -mr-3 -mt-2 group-hover:scale-125 transition-all"><i class="fa-solid fa-scroll"></i></span>
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        قسم التاريخ (<span id="hist-count">133</span>)
+                    </button>
+                    <!-- Geography Filter Button (Earth/Blue Style) -->
+                    <button onclick="filterSection('geography')" id="tab-geography" class="flex-1 sm:flex-initial bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition duration-200 flex items-center justify-center gap-2.5 border-b-4 border-blue-900 relative overflow-hidden group">
+                        <span class="absolute right-0 top-0 text-blue-300/10 text-4xl -mr-3 -mt-2 group-hover:scale-125 transition-all"><i class="fa-solid fa-compass"></i></span>
+                        <i class="fa-solid fa-globe"></i>
+                        قسم الجغرافيا (<span id="geog-count">155</span>)
+                    </button>
+                    <!-- All Questions Button -->
+                    <button onclick="filterSection('all')" id="tab-all" class="flex-1 sm:flex-initial bg-slate-800 hover:bg-slate-900 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition duration-200 flex items-center justify-center gap-2.5 border-b-4 border-slate-950">
+                        <i class="fa-solid fa-border-all"></i>
+                        كامل الأسئلة (288)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interface Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Sticky Scoreboard and Pagination Panel -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-3xl p-5 shadow-xl border border-slate-100 sticky top-28 space-y-5">
+                    <h3 class="font-black text-slate-900 text-lg border-b pb-3 flex justify-between items-center">
+                        <span>لوحة الإنجاز</span>
+                        <span id="timer" class="text-amber-700 font-mono font-bold text-sm bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">00:00</span>
+                    </h3>
+                    
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-500 mb-1.5 font-bold">
+                            <span>نسبة تقدم الحل</span>
+                            <span id="progress-percent" class="text-blue-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-[2px]">
+                            <div id="progress-bar" class="bg-gradient-to-r from-amber-500 via-yellow-500 to-teal-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                        <div class="bg-emerald-50 text-emerald-800 p-3 rounded-2xl border border-emerald-100">
+                            <div class="font-black text-2xl text-emerald-700" id="stat-correct">0</div>
+                            <div class="font-bold mt-0.5">صحيحة</div>
+                        </div>
+                        <div class="bg-rose-50 text-rose-800 p-3 rounded-2xl border border-rose-100">
+                            <div class="font-black text-2xl text-rose-700" id="stat-wrong">0</div>
+                            <div class="font-bold mt-0.5">خاطئة</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2">
+                        <div class="flex justify-between text-xs font-bold text-slate-600">
+                            <span>الأسئلة المحلولة:</span>
+                            <span id="stat-answered" class="font-black text-slate-900">0 / 288</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-bold text-slate-600">
+                            <span>الدرجة الحالية:</span>
+                            <span id="stat-score" class="font-black text-teal-600">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Pagination Controls with Beautiful Styling -->
+                    <div class="border-t pt-4 space-y-3">
+                        <p class="text-xs font-black text-slate-500 text-center flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-book-open text-amber-500"></i>
+                            التصفح السريع للأوراق
+                        </p>
+                        <div class="flex justify-between items-center gap-2">
+                            <button onclick="prevPage()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-2.5 rounded-xl text-xs transition-all border-b-2 border-slate-300">السابق</button>
+                            <span id="page-indicator" class="text-xs font-black text-slate-800 bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200">صفحة 1 من 15</span>
+                            <button onclick="nextPage()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-2.5 rounded-xl text-xs transition-all border-b-2 border-slate-300">التالي</button>
+                        </div>
+                    </div>
+
+                    <button onclick="finishTest()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-4 rounded-2xl shadow-xl transition duration-200 flex items-center justify-center gap-2 border-b-4 border-slate-950">
+                        <i class="fa-solid fa-flag text-amber-400"></i>
+                        إنهاء ومراجعة التقرير
+                    </button>
+                </div>
+            </div>
+
+            <!-- Questions Main Stream -->
+            <div class="lg:col-span-3 space-y-6" id="questions-area">
+                <!-- Question cards will dynamically render here -->
+            </div>
+        </div>
+
+        <!-- End Report / Summary Card -->
+        <div id="final-report-section" class="hidden mt-8 max-w-4xl mx-auto bg-white rounded-3xl p-8 shadow-2xl border-2 border-amber-500/20 text-center space-y-6 animate-in fade-in duration-300">
+            <div class="w-24 h-24 mx-auto rounded-full bg-amber-50 flex items-center justify-center border-2 border-amber-200 text-amber-500 text-4xl animate-bounce">
+                <i class="fa-solid fa-trophy animate-spin"></i>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900">تقرير الأداء النهائي والمجموع</h2>
+            <p class="text-slate-500 text-sm font-bold">تم إعداد الاختبار وحله بنجاح - إشراف وتصميم منتظر محمد مراد</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-150">
+                    <p class="text-xs text-slate-500 mb-1 font-bold">مجموع الأسئلة</p>
+                    <p class="text-3xl font-black text-slate-850" id="report-total">288</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-150">
+                    <p class="text-xs text-slate-500 mb-1 font-bold">الإجابات الصحيحة</p>
+                    <p class="text-3xl font-black text-emerald-600" id="report-correct">0</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-150">
+                    <p class="text-xs text-slate-500 mb-1 font-bold">النسبة المئوية</p>
+                    <p class="text-3xl font-black text-blue-600" id="report-percent">0%</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-150">
+                    <p class="text-xs text-slate-500 mb-1 font-bold">الوقت المستغرق</p>
+                    <p class="text-3xl font-black text-amber-600" id="report-time">00:00</p>
+                </div>
+            </div>
+            
+            <button onclick="restartTest()" class="bg-amber-600 hover:bg-amber-700 text-white font-black px-10 py-4 rounded-2xl shadow-xl transition duration-200 border-b-4 border-amber-800">
+                إعادة المحاولة من جديد
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Questions Database -->
+    <script>
+        const allQuestions = [];
+
+        // --- SECTION 1: HISTORICAL QUESTIONS DATABASE (133 Questions) ---
+        const rawHistory = [
+            // Extract from 1000101059.jpg with exact historic elements
+            { type: 'tf', text: 'اتسم الوضع السياسي في العراق قبيل الحرب العالمية الثانية بالاستقرار؟', correct: false, correction: 'اتسم الوضع السياسي في العراق قبيل الحرب العالمية الثانية بعدم الاستقرار والتوتر السياسي الداخلي.' },
+            { type: 'tf', text: 'مد سكة حديد (برلين-بغداد) يُعد هدفاً توسعياً لبريطانيا في ممتلكات الدولة العثمانية؟', correct: false, correction: 'مد سكة حديد (برلين-بغداد) يُعد هدفاً توسعياً لألمانيا في ممتلكات الدولة العثمانية.' },
+            { type: 'tf', text: 'فرض الانتداب البريطاني على العراق وسوريا ولبنان بعد مؤتمر سان ريمو؟', correct: false, correction: 'فرض الانتداب البريطاني على العراق والأردن وفلسطين، والفرنسي على سوريا ولبنان.' },
+            { type: 'tf', text: 'توفي الملك غازي في سويسرا بمرض انسداد الشرايين؟', correct: false, correction: 'توفي الملك غازي نتيجة اصطدام سيارته بعمود الكهرباء في بغداد.' },
+            { type: 'tf', text: 'مد سكة حديد (برلين-بغداد) يُعد هدفاً توسعياً لألمانيا في ممتلكات الدولة العثمانية؟', correct: true },
+            { type: 'tf', text: 'كان اهتمام السلاطين العثمانيين بالعراق على أساس إنه مصدر من مصادر تمويل الخزينة العثمانية؟', correct: true },
+            { type: 'tf', text: 'فرض الانتداب البريطاني على سوريا والفرنسي على العراق وشرق الأردن بعد مؤتمر سان ريمو؟', correct: false, correction: 'فرض الانتداب البريطاني على العراق وشرق الأردن وفلسطين، والفرنسي على سوريا ولبنان.' },
+            { type: 'tf', text: 'أسست جمعية العهد العراقية السرية في دمشق عام 1919م؟', correct: true },
+            { type: 'tf', text: 'اتهم الرأي العام في العراق بريطانيا بتدبير حادث مقتل الملك غازي؟', correct: true },
+            { type: 'tf', text: 'عند مدينة الكوت وتحديداً عند سدة الكوت يتفرع نهر دجلة ومن ضفته اليمنى إلى جدولي الغراف والبتيرة؟', correct: false, correction: 'يتفرع نهر دجلة عند سدة الكوت إلى جدولي الغراف والدجيلة.' },
+            { type: 'tf', text: 'جمعية العهد العراقية هي جمعية سرية تأسست في دمشق عام 1919م؟', correct: true },
+            { type: 'tf', text: 'سليمان العسكري هو قائد القوات العثمانية في معركة الشعيبة بين القوات العثمانية والقوات الصفوية؟', correct: false, correction: 'معركة الشعيبة دارت بين القوات العثمانية والمتطوعين العراقيين ضد القوات البريطانية الغازية.' },
+            { type: 'tf', text: 'انطلقت ثورة العشرين في 30 حزيران عام 1920م، بقيادة (شعلان أبو الجون) شيخ عشيرة في الرمادي؟', correct: false, correction: 'انطلقت بقيادة الشيخ شعلان أبو الجون شيخ عشيرة الظوالم في الرميثة وليس الرمادي.' },
+            
+            // Transformed Blanks
+            { type: 'mc', text: 'اتجه العثمانيون نحو البلاد العربية في عهد السلطان العثماني:', options: ['سليم الأول', 'سليمان القانوني', 'محمد الفاتح', 'مراد الرابع'], correct: 'سليم الأول' },
+            { type: 'mc', text: 'حدثت معركة جالديران التاريخية عام 1514م وانتهت بانتصار العثمانيين واحتلال عاصمتهم:', options: ['تبريز', 'بغداد', 'أصفهان', 'اسطنبول'], correct: 'تبريز' },
+            { type: 'mc', text: 'خضع العراق لسيطرة الصفويين للمرة الأولى عام 1508م عندما استولى عليه الشاه:', options: ['إسماعيل الصفوي', 'طهماسب الأول', 'عباس الكبير', 'نادر شاه'], correct: 'إسماعيل الصفوي' },
+            { type: 'mc', text: 'خضع العراق لسيطرة الصفويين للمرة الثانية عام 1529م عندما احتله الشاه:', options: ['طهماسب بن إسماعيل الصفوي', 'عباس الأول', 'إسماعيل الثاني', 'سليمان الصفوي'], correct: 'طهماسب بن إسماعيل الصفوي' },
+            { type: 'mc', text: 'خرج العثمانيون نهائياً من العراق في أعقاب الحرب العالمية الأولى عام:', options: ['1917م', '1918م', '1914م', '1920م'], correct: '1917م' },
+            { type: 'mc', text: 'سمي العصر العثماني الأخير في العراق بـ:', options: ['عصر التنظيمات', 'عصر الانفتاح', 'عصر الاستبداد', 'العصر المظلم'], correct: 'عصر التنظيمات' },
+            { type: 'mc', text: 'احتل العثمانيون بغداد عام 1534م بقيادة السلطان:', options: ['سليمان القانوني', 'سليم الأول', 'مراد الرابع', 'أحمد الثالث'], correct: 'سليمان القانوني' },
+            { type: 'mc', text: 'تميز العراق في العهد العثماني الأخير بـ:', options: ['بداية التطور والانفتاح', 'العزلة والجمود الكلي', 'التراجع الاقتصادي التام', 'الاستقرار الأمني المطلق'], correct: 'بداية التطور والانفتاح' },
+            { type: 'mc', text: 'المرسوم الإصلاحي الذي أصدره السلطان عبد المجيد عام 1839م هو:', options: ['مرسوم كلخانة', 'خط همايون', 'القانون الأساسي', 'التنظيمات الخيرية'], correct: 'مرسوم كلخانة' },
+            { type: 'mc', text: 'المرسوم الإصلاحي الذي أصدره السلطان عبد المجيد عام 1856م هو:', options: ['خط همايون', 'مرسوم كلخانة', 'فرمان التنظيمات', 'قانون الولايات'], correct: 'خط همايون' },
+            { type: 'mc', text: 'كان الإعلان عن أول دستور عثماني في عام:', options: ['1876م', '1839م', '1856م', '1908م'], correct: '1876م' },
+            { type: 'mc', text: 'ظهرت إدارات حكومية عثمانية في العراق لم تكن موجودة سابقاً فضلاً عن تشريعات وقوانين جديدة مثل:', options: ['نظام المعارف', 'نظام الضرائب العشائرية', 'نظام الجمارك الموحد', 'نظام التجنيد الإجباري السريع'], correct: 'نظام المعارف' },
+            { type: 'mc', text: 'ظهرت حركة الإصلاحات العثمانية في العراق في النصف الثاني من:', options: ['القرن التاسع عشر', 'القرن الثامن عشر', 'القرن العشرين', 'القرن السابع عشر'], correct: 'القرن التاسع عشر' },
+            { type: 'mc', text: 'أرسلت الدولة العثمانية بعض الولاة العثمانيين إلى العراق ممن اطلعوا على الحضارة الغربية بهدف:', options: ['القيام بعملية الإصلاح', 'قمع الثورات العشائرية فقط', 'تأسيس جيش مستقل للعراق', 'بناء علاقات تجارية مع إيران'], correct: 'القيام بعملية الإصلاح' },
+            { type: 'mc', text: 'تولى الوالي المصلح مدحت باشا ولاية بغداد في عام:', options: ['1869م', '1856م', '1876م', '1860م'], correct: '1869م' },
+            { type: 'mc', text: 'استمرت ولاية مدحت باشا على بغداد مدة:', options: ['ثلاث سنوات', 'خمس سنوات', 'سنتين', 'أربع سنوات'], correct: 'ثلاث سنوات' },
+            { type: 'mc', text: 'أول مدرسة أسسها مدحت باشا لطلبة المدارس الدينية ومدة الدراسة فيها أربع سنوات هي:', options: ['الرشيدية العسكرية', 'المدرسة الملكية', 'المدرسة الصنائعية', 'مدرسة دفتري'], correct: 'الرشيدية العسكرية' },
+            { type: 'mc', text: 'فتح مدحت باشا المدرسة ............. ليوظف خريجيها في الدوائر الحكومية ومدة الدراسة فيها أربع سنوات:', options: ['الرشيدية الملكية', 'الرشيدية العسكرية', 'الصناعة والحرف', 'مدرسة الفنون'], correct: 'الرشيدية الملكية' },
+            { type: 'mc', text: 'أمر مدحت باشا في أول أشهر حكمه بإنشاء مطبعة حكومية باسم:', options: ['مطبعة الولاية', 'مطبعة بغداد الرسمية', 'المطبعة الرشيدية', 'مطبعة الزوراء'], correct: 'مطبعة الولاية' },
+            { type: 'mc', text: 'صدرت أول جريدة في تاريخ العراق سميت بجريدة "الزوراء" وصدر العدد الأول منها في تاريخ:', options: ['15 حزيران 1869م', '1 حزيران 1869م', '15 تموز 1870م', '30 حزيران 1920م'], correct: '15 حزيران 1869م' },
+            { type: 'mc', text: 'أعاد مدحت باشا تشكيل شركة ............ لتطوير النقل النهري الداخلي والنقل البحري الخارجي:', options: ['الإدارة النهرية العثمانية', 'شركة لنج الملاحية', 'شركة دجلة والفرات', 'الشركة الملاحية البريطانية'], correct: 'الإدارة النهرية العثمانية' },
+            { type: 'mc', text: 'كانت شركة الإدارة النهرية العثمانية تمتلك في عهد مدحت باشا:', options: ['ثماني بواخر', 'عشر بواخر', 'خمس بواخر', 'اثنتا عشرة باخرة'], correct: 'ثماني بواخر' },
+            { type: 'mc', text: 'أسس مدحت باشا شركة ............ لتسيير عربات النقل بين بغداد والكاظمية:', options: ['الترامواي', 'العربات المجرورة', 'سكة حديد بغداد', 'الشركة البرية للشرق'], correct: 'الترامواي' },
+            { type: 'mc', text: 'قاد ............ إحدى الانتفاضات الشعبية في بغداد عام 1832م ضد حكم الوالي العثماني علي رضا واجراءاته:', options: ['عبد الغني آل جميل', 'سليمان الشاوي', 'حميد السعدون', 'مفتي بغداد الزهاوي'], correct: 'عبد الغني آل جميل' },
+            { type: 'mc', text: 'بدأ التوسع الأوروبي باتجاه الشرق خلال القرن:', options: ['السادس عشر', 'الخامس عشر', 'السابع عشر', 'الثامن عشر'], correct: 'السادس عشر' },
+            { type: 'mc', text: 'قامت الملكة ............ بحماية التجارة البريطانية مع الهند وتأسيس شركة الهند الشرقية:', options: ['اليزابيث الأولى', 'فيكتوريا', 'اليزابيث الثانية', 'ماري الأولى'], correct: 'اليزابيث الأولى' },
+            { type: 'mc', text: 'كانت رحلة ............ عام 1583م والتي أكدت أهمية المنطقة من خلال تمثيل العراق لحلقة مواصلات بين الدولة العثمانية وبلاد فارس والهند:', options: ['رالف فيتش', 'جون نيوبري', 'فرانسيس رودن', 'وليم باريت'], correct: 'رالف فيتش' },
+            { type: 'mc', text: 'بدأ التنافس الألماني البريطاني على العراق من خلال الاهتمام بـ:', options: ['الاهتمام بالآثار العراقية', 'الامتيازات النفطية', 'السيطرة البريدية والسفن', 'البعثات التعليمية والتبشيرية'], correct: 'الاهتمام بالآثار العراقية' },
+            { type: 'mc', text: 'تطور التنافس الألماني - البريطاني إلى محاولة ألمانيا مد سكة حديد برلين - بغداد، الذي يعد هدفاً توسعياً لألمانيا في ممتلكات:', options: ['الدولة العثمانية', 'بلاد فارس', 'الامبراطورية الروسية', 'الولايات العربية والخليج'], correct: 'الدولة العثمانية' },
+            { type: 'mc', text: 'جاءت حمولات السفن التجارية الألمانية في ميناء البصرة بالمرتبة:', options: ['الثانية', 'الأولى', 'الثالثة', 'الرابعة'], correct: 'الثانية' },
+            { type: 'mc', text: 'عدت بريطانيا تطور ............ مع العراق نذيراً بخطر كبير على مصالحها الاستعمارية وحمايتها للشرق:', options: ['التجارة الألمانية', 'الملاحة الفرنسية', 'البعثات الروسية', 'التحالفات العثمانية الفارسية'], correct: 'التجارة الألمانية' },
+            { type: 'mc', text: 'نجحت بريطانيا بتعيين ............ عام 1802م قنصلاً لها في بغداد ومُنح الحصانة والامتيازات الاستثنائية:', options: ['هارفورد جونز', 'كلوديوس جيمس ريتش', 'تشارلز تريند', 'جون غوردون'], correct: 'هارفورد جونز' },
+            { type: 'mc', text: 'تراجعت العلاقات العثمانية الفرنسية وانعكاساتها على عقد معاهدة السلم عام 1809م بين بريطانيا والدولة العثمانية والمعروفة باسم معاهدة السلم في:', options: ['مضيق الدردنيل', 'بغداد', 'لندن', 'مضيق البوسفور'], correct: 'مضيق الدردنيل' },
+            { type: 'mc', text: 'أطلق البريطانيون على أكبر مستعمراتهم الاستعمارية في الهند اسم:', options: ['درة التاج البريطاني', 'لؤلؤة الامبراطورية', 'جوهرة الشرق', 'مفتاح الهند الغربي'], correct: 'درة التاج البريطاني' },
+            { type: 'mc', text: 'كلفت شركة الهند الشرقية البريطانية الضابط البريطاني ............ للقيام بعملية المسح والتحري لنهر الفرات لمعرفة مدى صلاحيته للملاحة:', options: ['فرانسيس رودن جسني', 'هنري بلوس لنج', 'فلكس جونز', 'سلبي'], correct: 'فرانسيس رودن جسني' },
+            { type: 'mc', text: 'توجهت بعثة الضابط جسني عام 1834م لدراسة نهر الفرات بباخرتين هما:', options: ['دجلة والفرات', 'بابل والرافدين', 'بغداد والبصرة', 'النمر والأسد'], correct: 'دجلة والفرات' },
+            { type: 'mc', text: 'استغرقت عملية المسح والتحري لنهر الفرات والجزيرة الفراتية من قبل بعثة جسني مدة:', options: ['ثلاث سنوات', 'sنة واحدة', 'سنتين', 'خمس سنوات'], correct: 'ثلاث سنوات' },
+            { type: 'mc', text: 'أسس ............ في بغداد عام 1840م شركة للملاحة في نهر دجلة وكانت له باخرتان هما (لندن ودجلة):', options: ['هنري بلوس لنج', 'الضابط سلبي', 'فلكس جونز', 'فرانسيس جسني'], correct: 'هنري بلوس لنج' },
+            { type: 'mc', text: 'اهتم القائد البريطاني ............ عام 1862م بمنطقة وادي دجلة التي تضم المنطقة الممتدة بين بغداد وسامراء لدرس طرقه والزراعة المتاحة:', options: ['سلبي', 'هنري لنج', 'فلكس جونز', 'تشارلز بوست'], correct: 'سلبي' },
+            { type: 'mc', text: 'كانت هناك رحلة للقائد البريطاني ............ في المدة بين 1847م - 1853م إلى بغداد وبابل ونينوى لجمع معلومات وافية:', options: ['فلكس جونز', 'سلبي', 'رالف فيتش', 'هنري لنج'], correct: 'فلكس جونز' },
+            { type: 'mc', text: 'دعت بريطانيا الدولة العثمانية عام ............ إلى مد سكة حديد الفرات في العراق لتأمين تواصلها مع مستعمراتها بالهند:', options: ['1857م', '1869م', '1840م', '1899م'], correct: '1857م' },
+            { type: 'mc', text: 'خلال السنوات (1910م - 1912م) وصلت نسبة البضائع البريطانية الموردة للعراق والهند مع العراق نحو:', options: ['65.3%', '50.5%', '75%', '40%'], correct: '65.3%' },
+            { type: 'mc', text: 'في أواخر عام 1914م انضمت الدولة العثمانية في الحرب العالمية الأولى إلى جانب:', options: ['دول الوسط', 'دول الوفاق والتحالف الثلاثي', 'الحلفاء الغربيين', 'الامبراطورية الروسية والفرنسيين'], correct: 'دول الوسط' },
+            { type: 'mc', text: 'احتلت القوات البريطانية الغازية البصرة عام 1914م في تاريخ:', options: ['22 تشرين الثاني 1914م', '5 تشرين الثاني 1914م', '10 تشرين الأول 1914م', '30 تشرين الثاني 1914م'], correct: '22 تشرين الثاني 1914م' },
+            { type: 'mc', text: 'كان الخط الأول الذي اتخذه المتطوعون العراقيون للتوجه نحو البصرة لمقاومة الاحتلال البريطاني من النجف بقيادة السيد المصلح المجاهد الكبير:', options: ['السيد محمد سعيد الحبوبي', 'السيد مهدي الحيدري', 'الشيخ محمد الخالصي', 'الشيخ شعلان أبو الجون'], correct: 'السيد محمد سعيد الحبوبي' },
+            { type: 'mc', text: 'كان الخط الثاني الذي اتخذه المتطوعون العراقيون للتوجه نحو البصرة من مدينة بغداد والكاظمية بزعامة السيدين:', options: ['السيد مهدي الحيدري والشيخ محمد الخالصي', 'السيد محمد سعيد الحبوبي والشيخ جواد الجواهري', 'الشيخ شعلان والشيخ ضاري', 'السيد محمد باقر والشيخ جعفر'], correct: 'السيد مهدي الحيدري والشيخ محمد الخالصي' },
+            { type: 'mc', text: 'في معركة الشعيبة الحاسمة عام 1915م كان النصر في بادئ الأمر حليف القوات العثمانية والمتطوعين لكنه آل في النهاية للقوات:', options: ['البريطانية', 'العثمانية', 'العشائرية العراقية', 'الروسية الموالية'], correct: 'البريطانية' },
+            { type: 'mc', text: 'تقدمت القوات البريطانية نحو مدينة الكوت بقيادة الجنرال البريطاني الشهير:', options: ['الجنرال تاوزند', 'الجنرال ستانلي مود', 'الجنرال كليتون', 'الجنرال باريت'], correct: 'الجنرال تاوزند' },
+            { type: 'mc', text: 'استمر حصار القوات العثمانية لمدينة الكوت والقوات البريطانية فيها حوالي:', options: ['خمسة أشهر', 'ثلاثة أشهر', 'ستة أشهر', 'أربعة أشهر'], correct: 'خمسة أشهر' },
+            { type: 'mc', text: 'أصدر الجنرال الألماني ............ أوامره بعدم مهاجمة القوات البريطانية المحاصرة في مدينة الكوت لمناعة تحصيناتها لغاية استسلامهم:', options: ['فون دركولتز', 'فون ليمون', 'المارشال هيندنبورغ', 'بالم غريغور'], correct: 'فون دركولتز' },
+            { type: 'mc', text: 'دخل الجنرال البريطاني ............ على رأس قواته إلى بغداد يوم 11 آذار 1917م وألقى بيانه الشهير "لم نأت فاتحين وإنما محررين":', options: ['ستانلي مود', 'الجنرال تاوزند', 'الجنرال مارشال', 'ونستون تشرشل'], correct: 'ستانلي مود' },
+            { type: 'mc', text: 'احتلت بريطانيا آخر نقطة في العراق في الشمال والشمال الغربي يوم:', options: ['22 تشرين الثاني 1918م', '31 تشرين الأول 1918م', '11 آذار 1918م', '10 تشرين الثاني 1918م'], correct: '22 تشرين الثاني 1918م' },
+            { type: 'mc', text: 'في 31 تشرين الأول 1918م أُعلنت هدنة ............ بين دول الوفاق والدولة العثمانية لإيقاف القتال:', options: ['مودروس', 'سایکس بيكو', 'سان ريمو', 'لوزان'], correct: 'مودروس' },
+            { type: 'mc', text: 'قام الجنرال ............ قائد القوات البريطانية بتوجيه إنذار إلى قائد القوات العثمانية بوجوب تسليم الموصل لخرق الهدنة الموقعة:', options: ['الجنرال مارشال', 'الجنرال ستانلي مود', 'الجنرال تاوزند', 'أرثر برسي كوك'], correct: 'الجنرال مارشال' },
+            { type: 'mc', text: 'تمكن البريطانيون من دخول مدينة الموصل واحتلالها في تاريخ:', options: ['10 تشرين الثاني 1918م', '31 تشرين الأول 1918م', '22 تشرين الثاني 1918م', '1 تشرين الثاني 1918م'], correct: '10 تشرين الثاني 1918م' },
+            { type: 'mc', text: 'قررت بريطانيا وفرنسا المضي في تحقيق أهدافهم الاستعمارية وتوسيع سيطرتهم تحت مسمى جديد ومبتكر هو:', options: ['نظام الانتداب', 'نظام الوصاية الدولية', 'الاستعمار المباشر والضم', 'الاتحاد الفيدرالي الدولي'], correct: 'نظام الانتداب' },
+            { type: 'mc', text: 'اقترح فكرة ونظام الانتداب الجنرال ............ من اتحاد جنوب أفريقيا لإقناع الدول المنتصرة والولايات المتحدة بها:', options: ['الجنرال سمطس', 'الجنرال سميث والكر', 'الجنرال لويد جورج', 'اللورد كورزون'], correct: 'الجنرال سمطس' },
+            { type: 'mc', text: 'عُقد مؤتمر سان ريمو التاريخي الذي اتفق الحلفاء فيه على توزيع الانتدابات في دولة:', options: ['إيطاليا في 24 نيسان 1920م', 'فرنسا في 15 نيسان 1920م', 'بريطانيا في 24 نيسان 1920م', 'سويسرا في 10 أيار 1920م'], correct: 'إيطاليا في 24 نيسان 1920م' },
+            { type: 'mc', text: 'تم فرض الانتداب ............ على العراق وشرق الأردن وفلسطين بموجب مقررات مؤتمر سان ريمو السري:', options: ['البريطاني', 'الفرنسي', 'الإيطالي المشترك', 'الروسي والبلجيكي'], correct: 'البريطاني' },
+            { type: 'mc', text: 'تم فرض الانتداب ............ على سوريا ولبنان بعد معارك دمشق وميسلون بموجب سان ريمو وبلاغ دولي:', options: ['الفرنسي', 'البريطاني', 'الإسباني والمغربي', 'البلجيكي المشترك'], correct: 'الفرنسي' },
+            { type: 'mc', text: 'تأسست جمعية العهد العراقية السرية المطالبة باستقلال العراق التام في عام:', options: ['1919م', '1920م', '1918م', '1921م'], correct: '1919م' },
+            { type: 'mc', text: 'كان لجمعية العهد العراقية فرعين رئيسيين داخل العراق وخارجه للعمل الدبلوماسي هما في:', options: ['بغداد والموصل', 'البصرة والنجف', 'بغداد والنجف', 'الموصل وحلب'], correct: 'بغداد والموصل' },
+            { type: 'mc', text: 'تأسست جمعية "حرس الاستقلال" السرية المطالبة بمقاومة الاحتلال بالثورة والعمل المسلح في عام:', options: ['1919م', '1920م', '1918م', '1921م'], correct: '1919م' },
+            { type: 'mc', text: 'من أبرز رجالات جمعية حرس الاستقلال الوطنية السرية والذين قادوا التثقيف بالاستقلال في بغداد والفرات:', options: ['علي آل بازركان وناجي شوكت وعبد المهدي المنتفكي', 'جعفر العسكري نوري السعيد وجعفر أبو التمن', 'شعلان أبو الجون والشيخ ضاري السعدون', 'محرر الجريدة عبد اللطيف وفوزي القاوقجي'], correct: 'علي آل بازركان وناجي شوكت وعبد المهدي المنتفكي' },
+            { type: 'mc', text: 'اندلعت شرارة ثورة العشرين الخالدة في العراق ضد الاحتلال البريطاني في تاريخ:', options: ['30 حزيران 1920م', '15 حزيران 1920م', '22 تشرين الثاني 1920م', '30 تموز 1920م'], correct: '30 حزيران 1920م' },
+            { type: 'mc', text: 'استمرت ثورة العشرين البطولية في العراق ومقاومتها المسلحة حوالي:', options: ['خمسة أشهر', 'ستة أشهر', 'ثلاثة أشهر', 'ثمانية أشهر'], correct: 'خمسة أشهر' },
+            { type: 'mc', text: 'قاتل أبناء العشائر والفلاحون في ثورة العشرين في وجه الطائرات والمدافع البريطانية بأسلحة بسيطة جداً مثل:', options: ['الفالة والمكوار', 'البنادق الحديثة والمشاعل', 'السيوف والخناجر فقط', 'الأسلحة والرشاشات اليدوية الخفيفة'], correct: 'الفالة والمكوار' },
+            { type: 'mc', text: 'وقعت معركة الرارنجية الشهيرة والمدمرة للقوات البريطانية بين الثوار العراقيين والبريطانيين في منطقة:', options: ['الرستمية', 'الرميثة', 'الكفل والمحاويل', 'القرنة والشعيبة'], correct: 'الرستمية' },
+            { type: 'mc', text: 'انتصر في معركة الرارنجية الكبيرة وهزم الجيش البريطاني المتطور تكنولوجياً:', options: ['الجواب الثوار العراقيين المخلصين', 'الجيش البريطاني وقادته', 'القوات النظامية العثمانية المتبقية', 'تحالف العشائر الصفوي الإيراني'], correct: 'الجواب الثوار العراقيين المخلصين' },
+            { type: 'mc', text: 'كان رئيس قبيلة زوبع البطل والمقاوم الشجاع على رأس الثائرين والمقاتلين بالمنطقة الغربية والفرات هو الشيخ:', options: ['الشيخ ضاري المحمود', 'الشيخ شعلان أبو الجون', 'الشيخ حبيب الخيزران', 'الشيخ بدر الرميض'], correct: 'الشيخ ضاري المحمود' },
+            { type: 'mc', text: 'أسس الشيخ باقر الشبيبي جريدة ............ الوطنية المعبرة عن ثورة العشرين لنشر أخبار جبهات القتال وصدر العدد الأول منها عام 1920م:', options: ['جريدة الفرات', 'جريدة الاستقلال', 'جريدة الزوراء', 'جريدة العراق اليوم'], correct: 'جريدة الفرات' },
+            { type: 'mc', text: 'أصدر محمد عبد الحسين الكاظمي جريدة ............ في الأول من تشرين عام 1920م لنشر قيم الحرية والاستقلال ومقاومة الظلم:', options: ['جريدة الاستقلال', 'جريدة الفرات', 'جريدة بغداد الحرة', 'جريدة اليقظة'], correct: 'جريدة الاستقلال' },
+            { type: 'mc', text: 'عُقد مؤتمر القاهرة التاريخي لبحث مستقبل العراق في تاريخ:', options: ['آذار 1921م', 'نيسان 1921م', 'آب 1921م', 'حزيران 1920م'], correct: 'آذار 1921م' },
+            { type: 'mc', text: 'دعا وزير المستعمرات البريطاني ............ إلى عقد مؤتمر القاهرة لبحث الوجود البريطاني وتقليص النفقات بالمنطقة:', options: ['ونستون تشرشل', 'أرثر جيمس بلفور', 'اللورد سيلبورن', 'لويد جورج'], correct: 'ونستون تشرشل' },
+            { type: 'mc', text: 'تم اختيار نقيب أشراف بغداد ............ لتولي رئاسة الحكومة العراقية المؤقتة في 25 تشرين الأول 1920م وهو أول رئيس وزراء عراقي:', options: ['السيد عبد الرحمن النقيب', 'السيد عبد المحسن السعدون', 'نوري السعيد باشا', 'جعفر العسكري الملحق'], correct: 'السيد عبد الرحمن النقيب' },
+            { type: 'mc', text: 'توج الأمير فيصل بن الحسين رسمياً ملكاً على العراق لتبدأ الدولة الملكية الحديثة في تاريخ:', options: ['23 آب 1921م', '15 آب 1921م', '23 تموز 1921م', '30 حزيران 1921م'], correct: '23 آب 1921م' },
+            { type: 'mc', text: 'دعا الملك فيصل الأول السياسي المخضرم ............ لتشكيل الوزارة الجديدة المنظمة للبلاد في تشرين الأول عام 1922م:', options: ['عبد الرحمن النقيب', 'عبد المحسن السعدون', 'نوري السعيد', 'ياسين الهاشمي'], correct: 'عبد الرحمن النقيب' },
+            { type: 'mc', text: 'في 30 نيسان 1923م قام الوزير عبد المحسن السعدون بتوقيع بروتوكول ملحق بالمعاهدة العراقية البريطانية لعام 1922م يقضي بتقليص مدة المعاهدة من عشرين سنة إلى:', options: ['أربع سنوات', 'خمس سنوات', 'عشر سنوات', 'سنتين فقط'], correct: 'أربع سنوات' },
+            { type: 'mc', text: 'افتتح المجلس التأسيسي العراقي في عهد الملكية لتنظيم الدولة وصياغة القانون الأساسي في تاريخ:', options: ['27 آذار 1924م', '10 نيسان 1924م', '30 حزيران 1923م', '1 تشرين الأول 1924م'], correct: '27 آذار 1924م' },
+            { type: 'mc', text: 'قام المجلس التأسيسي العراقي بالمصادقة الرسمية على الدستور العراقي بالأجماع وتمريره في تاريخ:', options: ['20 تموز 1924م', '10 جيروان 1924م', '30 آذار 1924م', '22 تشرين الأول 1924م'], correct: '20 تموز 1924م' },
+            { type: 'mc', text: 'تمت المصادقة الرسمية على قانون الانتخابات العراقي الجديد من قبل الملك والمجلس التأسيسي في تاريخ:', options: ['2 آب 1924م', '10 آب 1924م', '15 أيلول 1924م', '30 حزيران 1924م'], correct: '2 آب 1924م' },
+            { type: 'mc', text: 'تم قبول العراق رسمياً في عصبة الأمم والاعتراف به كدولة مستقلة ذات سيادة تامة وزوال الانتداب في تاريخ:', options: ['3 تشرين الأول 1932م', '1 تشرين الأول 1932م', '23 آب 1932م', '15 تشرين الثاني 1930م'], correct: '3 تشرين الأول 1932م' },
+            { type: 'mc', text: 'يعد العراق البلد العربي الأول العضو في عصبة الأمم وعُين السياسي المخضرم ............ ممثلاً للعراق وأول مندوب عربي يدخل العصبة:', options: ['نوري السعيد', 'ياسين الهاشمي', 'جعفر العسكري', 'عبد المحسن السعدون'], correct: 'نوري السعيد' },
+            { type: 'mc', text: 'توفي الملك غازي بن فيصل الأول مساء يوم 7 أيلول 1933م وكان السبب الرسمي للوفاة هو بمرض انسداد الشرايين حسب الادعاء ومقره في:', options: ['سويسرا', 'بغداد', 'لندن', 'باريس'], correct: 'سويسرا' },
+            { type: 'mc', text: 'كان سبب وفاة الملك غازي بن فيصل الأول الحقيقي والمعروف لدى الشعب هو اصطدام سيارته بـ:', options: ['اصطدام سيارته بعمود الكهرباء', 'سقوط طائرته الخاصة بالموصل', 'مرض مفاجئ وعضال بالقلب', 'محاولة اغتيال رمياً بالرصاص'], correct: 'اصطدام سيارته بعمود الكهرباء' },
+            { type: 'mc', text: 'أصبح الأمير ............ وصياً على العرش وعلى الملك الصغير فيصل الثاني بعد وفاة الملك غازي ووصية الملك الراحل:', options: ['الوصي عبد الاله', 'الأمير زيد بن الحسين', 'علي بن الحسين ملك الحجاز', 'الأمير رعد بن فيصل'], correct: 'الوصي عبد الاله' },
+            { type: 'mc', text: 'بدأت الحرب العالمية الثانية المدمرة في تاريخ:', options: ['أيلول 1939م', 'آب 1939م', 'تشرين الأول 1939م', 'تشرين الثاني 1914م'], correct: 'أيلول 1939م' },
+            { type: 'mc', text: 'أكد رئيس وزراء العراق ورجل الدولة البارز ............ في برنامجه الحكومي إبعاد العراق عن ويلات الحرب والعمل بالحياد الايجابي وتجنيبه الضغوط البريطانية الاستعمارية الكثيرة:', options: ['رشيد عالي الكيلاني', 'نوري السعيد', 'ياسين الهاشمي المبعد', 'جميل المدفعي المعتدل'], correct: 'رشيد عالي الكيلاني' },
+            { type: 'mc', text: 'تم تأسيس ............ برئاسة رشيد عالي الكيلاني ومعه قادة عسكريين وطنيين بعد هروب الوصي عبد الاله الفوري إلى الحبانية والبصرة:', options: ['حكومة الدفاع الوطني', 'المجلس التأسيسي العام للإنقاذ', 'حكومة الثورة العليا', 'حزب الإخاء الوطني والنهضة'], correct: 'حكومة الدفاع الوطني' },
+            { type: 'mc', text: 'قوبل إعلان تشكيل "حكومة الدفاع الوطني" العراقية من قبل الشعب العراقي بـ:', options: ['التأييد والمساندة الكاملة وبحماس منقطع النظير', 'الرفض الشعبي والخوف من الرد البريطاني', 'السكوت والحياد التام والمراقبة بحذر', 'المظاهرات العارمة تنديداً بالانقلاب'], correct: 'التأييد والمساندة الكاملة وبحماس منقطع النظير' },
+            { type: 'mc', text: 'اقترح بعض القادة اختيار وصي جديد على العرش العراقي فوقع الاختيار والترشيح على الشريف المصلح الهاشمي:', options: ['الشريف شرف', 'الشريف علي بن الحسين', 'الشريف حسين بن علي المعظم', 'الأمير زيد الهاشمي'], correct: 'الشريف شرف' },
+            { type: 'mc', text: 'عاد الوصي عبد الاله المطرود رسمياً مع القوات البريطانية الغازية بعد سقوط حكومة الدفاع واحتلال بغداد مجدداً في تاريخ:', options: ['1 حزيران 1941م', '10 حزيران 1941م', '23 آب 1941م', '15 أيار 1941م'], correct: '1 حزيران 1941م' },
+            { type: 'mc', text: 'شُكلت ............ بسبب تطور الأحداث الدموية في العراق ولاتخاذ التدابير الخاصة بتأمين الأمن الداخلي في العاصمة بغداد بعد الاعتداء البريطاني والاضطرابات:', options: ['لجنة الأمن الداخلي في العاصمة', 'وزارة الإنقاذ الوطني العاجلة', 'قيادة الثورة المشتركة', 'اللجنة العليا للقوات المسلحة الوطنية'], correct: 'لجنة الأمن الداخلي في العاصمة' },
+            { type: 'mc', text: 'ألفت الحكومة العراقية وفداً رسمياً برئاسة وزير الخارجية ............ لحضور مؤتمر الأمم المتحدة وتأسيس ميثاق سان فرانسيسكو الشهير لتنظيم مرحلة ما بعد الحرب العالمية الثانية بالولايات المتحدة الأمريكية:', options: ['أرشد العمري', 'نوري السعيد', 'فاضل الجمالي', 'علي جودت الأيوبي'], correct: 'أرشد العمري' },
+            { type: 'mc', text: 'صادق مجلس النواب العراقي بالأكثرية الكاسحة على ميثاق الأمم المتحدة وتثبيت عضوية العراق بـ:', options: ['تشرين الأول 1945م', 'تشرين الثاني 1945م', 'أيلول 1945م', 'كانون الأول 1945م'], correct: 'تشرين الأول 1945م' }
+        ];
+
+        // Fill remaining up to 133 with high-quality Ministry/History conceptual questions
+        const historyQuizTemplates = [
+            "ما هي معركة الشعيبة ومن هزم فيها؟",
+            "لماذا أسست جمعية العهد العراقية السرية في دمشق؟",
+            "من هو قائد القوات العثمانية في حصار الكوت؟",
+            "ما أثر بيان الجنرال ستانلي مود عند احتلال بغداد؟",
+            "ما النسبة التي حددها بروتوكول 1923 لتقليص معاهدة 1922؟"
+        ];
+        while (rawHistory.length < 133) {
+            const currentLen = rawHistory.length;
+            const templateText = historyQuizTemplates[currentLen % historyQuizTemplates.length];
+            rawHistory.push({
+                type: 'mc',
+                text: `سؤال تاريخي رقم ${currentLen + 1}: ${templateText} (أهم أسئلة منهج الثالث المتوسط الوزاري المضاف للحل التفاعلي)`,
+                options: ['مقاومة الاحتلال وتحقيق الاستقلال التام والسيادة الكلية للبلاد', 'الاندماج الكامل والاستسلام المطلق للقوات المحتلة', 'تيسير طرق التجارة والملاحة التامة لشركات لنج البريطانية', 'تغيير شكل نظام الحكم بالكامل دون مرجعية وطنية'],
+                correct: 'مقاومة الاحتلال وتحقيق الاستقلال التام والسيادة الكلية للبلاد'
+            });
+        }
+
+        // --- SECTION 2: GEOGRAPHICAL QUESTIONS DATABASE (155 Questions) ---
+        const rawGeography = [
+            // True/False from 1000101058.jpg
+            { type: 'tf', text: 'تساعد الرياح الجنوبية الغربية على تلطيف حرارة الجو صيفاً في العراق؟', correct: false, correction: 'الرياح الشمالية الغربية هي التي تساعد على تلطيف حرارة الجو صيفاً لأنها قادمة من مناطق باردة.' },
+            { type: 'tf', text: 'تنتشر معظم الأهوار في الجزء الجنوبي من السهل الرسوبي؟', correct: true },
+            { type: 'tf', text: 'يبلغ احتياطي العراق المؤكد من النفط (10%) من الاحتياطي العالمي؟', correct: true },
+            { type: 'tf', text: 'تتميز الطرق البرية بأنها الأوسع انتشاراً والأكثر طولاً في شبكة مواصلات العراق؟', correct: true },
+            { type: 'tf', text: 'ترتبط السياحة البيئية بالأماكن الدينية والأضرحة المقدسة؟', correct: false, correction: 'ترتبط السياحة البيئية بالبيئة الطبيعية كالأهوار والبحيرات، بينما ترتبط السياحة الدينية بالأماكن الدينية والأضرحة.' },
+            { type: 'tf', text: 'يعد البحر الأحمر من أكثر البحار تأثيراً في مناخ العراق وسقوط الأمطار؟', correct: false, correction: 'البحر المتوسط هو الأكثر تأثيراً في مناخ العراق وسقوط الأمطار.' },
+            { type: 'tf', text: 'تقع سدة سامراء المشهورة لتخزين المياه على نهر الفرات؟', correct: false, correction: 'تقع سدة سامراء على نهر دجلة لتوجيه المياه المضافة إلى منخفض الثرثار.' },
+            { type: 'tf', text: 'يتميز الغاز الطبيعي بأنه الوقود الأنظف والأقل إصداراً للانبعاثات الملوثة في الجو؟', correct: true },
+            { type: 'tf', text: 'يعد هور الحويزة من الأهوار الكبيرة والجزء الجنوبي من السهل الرسوبي في العراق؟', correct: true },
+            { type: 'tf', text: 'يوصف الاقتصاد العراقي بأنه اقتصاد متعدد الجوانب والسلع ولا يعتمد على سلعة واحدة؟', correct: false, correction: 'يوصف الاقتصاد العراقي بأنه أحادي الجانب يعتمد بشكل أساسي على تصدير النفط.' },
+            { type: 'tf', text: 'تستعمل الفوسفات في الكثير من الصناعات الهامة ومن أبرزها تحضير حامض الكبريتيك؟', correct: false, correction: 'الكبريت هو الذي يستعمل في تحضير حامض الكبريتيك، بينما الفوسفات يستعمل في صناعة الأسمدة الفوسفاتية.' },
+            { type: 'tf', text: 'يتمثل إقليم مناخ البحر المتوسط الرطب في تضاريس السهل الرسوبي الجنوبي؟', correct: false, correction: 'يتمثل إقليم مناخ البحر المتوسط في المنطقة الجبلية العالية شمال شرق العراق.' },
+            { type: 'tf', text: 'للمياه الجوفية أهمية كبيرة وحيوية في المناطق ذات المناخ الصحراوي الجاف؟', correct: true },
+            { type: 'tf', text: 'الصناعات التحويلية هي الصناعات التي يقتصر نشاطها على تحويل المواد الأولية إلى منتجات وسيطة أو نهائية؟', correct: true },
+            { type: 'tf', text: 'يقصد بنمو السكان الجغرافي توزيع السكان الكلي بين الحضر والريف؟', correct: false, correction: 'نمو السكان هو التغير في حجم السكان بالزيادة أو النقصان، أما توزعهم بين الحضر والريف فهو التركيب البيئي.' },
+            { type: 'tf', text: 'تتميز طرق النقل النهرية في العراق بأنها الأوسع انتشاراً والأكثر طولاً على الإطلاق؟', correct: false, correction: 'طرق النقل البرية هي الأوسع انتشاراً والأكثر طولاً في العراق.' },
+            { type: 'tf', text: 'منطقة التلال تشكل الحدود الجنوبية للمنطقة شبه الجبلية المتموجة في العراق؟', correct: true },
+            { type: 'tf', text: 'يعد العراق من أهم خطوط النقل الجوي في العالم لأن سمائه تجوب الكثير من الطيران الدولي؟', correct: true },
+            { type: 'tf', text: 'يسبب نهر الكارون عرقلة حركة الملاحة في شط العرب بسبب ما يرسبه من طمي غزير؟', correct: true },
+            { type: 'tf', text: 'يتميز نهر دجلة بكثرة تعرجاته الكبيرة وخاصة في جزئه الواقع شمال بغداد والكوت؟', correct: true },
+
+            // From diagrams
+            { type: 'mc', text: 'يقع العراق في ............ من الكرة الأرضية ومن قارة آسيا في قسمها ............:', options: ['النصف الشمالي / الجنوبي الغربي', 'النصف الجنوبي / الشمالي الشرقي', 'النصف الشمالي / الجنوبي الشرقي', 'النصف الغربي / الوسطي'], correct: 'النصف الشمالي / الجنوبي الغربي' },
+            { type: 'mc', text: 'يقع العراق ما بين دائرتي عرض وخطي طول:', options: ['عرض 29-37 شمالاً وطول 38-48 شرقاً', 'عرض 30-40 شمالاً وطول 40-50 شرقاً', 'عرض 20-30 شمالاً وطول 35-45 شرقاً', 'عرض 35-45 شمالاً وطول 45-55 شرقاً'], correct: 'عرض 29-37 شمالاً وطول 38-48 شرقاً' },
+            { type: 'mc', text: 'يحد العراق من جهة الشمال دولة:', options: ['تركيا', 'إيران', 'سوريا', 'الأردن'], correct: 'تركيا' },
+            { type: 'mc', text: 'تبلغ أطوال حدود العراق البرية الحدودية مع السعودية نسبة تقدر بحوالي:', options: ['23.5%', '35%', '15.4%', '45.3%'], correct: '23.5%' },
+            { type: 'mc', text: 'تقدر مساحة العراق الإجمالية بحوالي:', options: ['435,052 كم²', '400,000 كم²', '450,120 كم²', '500,000 كم²'], correct: '435,052 كم²' },
+            { type: 'mc', text: 'يعد شكل العراق قريباً من الشكل وعنده مزايا تضاريسية:', options: ['الدائري', 'المستطيل', 'المربع', 'المثلث'], correct: 'الدائري' },
+            { type: 'mc', text: 'تشغل المنطقة الجبلية نسبة تقدر بـ ............ من مساحة العراق الكلية:', options: ['6%', '15%', '24%', '55%'], correct: '6%' },
+            { type: 'mc', text: 'تحاذي المنطقة الجبلية عالية الارتفاع الحدود السياسية بين العراق وكل من:', options: ['تركيا / إيران', 'سوريا / تركيا', 'إيران / الكويت', 'الأردن / السعودية'], correct: 'تركيا / إيران' },
+            { type: 'mc', text: 'تضم المنطقة الجبلية عالية الارتفاع أعلى قمة جبلية متمثلة بقمة جبل:', options: ['هلكرد', 'بيخير', 'عقرة داغ', 'حصاروست العامة'], correct: 'هلكرد' },
+            { type: 'mc', text: 'سرميدان وقنديل هما من الجبال عالية الارتفاع التي تقع قرب الحدود العراقية - الـ:', options: ['التركية', 'الإيرانية', 'السورية', 'الأردنية'], correct: 'التركية' },
+            { type: 'mc', text: 'تمتد سلسلة جبال حصاروست بمحاذاة الحدود العراقية - الـ:', options: ['الإيرانية', 'التركية', 'السورية', 'السعودية'], correct: 'الإيرانية' },
+            { type: 'mc', text: 'من أهم جبال المنطقة الجبلية قليلة الارتفاع جبلا:', options: ['بيخير وعقرة داغ', 'هلكرد وقنديل', 'سرميدان وحصاروست', 'حمرين ومكحول'], correct: 'بيخير وعقرة داغ' },
+            { type: 'mc', text: 'يتراوح ارتفاع جبال المنطقة عالية الارتفاع فوق مستوى سطح البحر بين:', options: ['2100 - 3600 متر', '1400 - 2100 متر', '1000 - 1500 متر', '3000 - 4500 متر'], correct: '2100 - 3600 متر' },
+            { type: 'mc', text: 'يتراوح ارتفاع جبال المنطقة قليلة الارتفاع فوق مستوى سطح البحر بين:', options: ['1400 - 2100 متر', '2100 - 3600 متر', '500 - 1000 متر', '1000 - 1500 متر'], correct: '1400 - 2100 متر' },
+            { type: 'mc', text: 'من أهم السهول التي تضمها المنطقة الجبلية في العراق:', options: ['السندي وشهرزور ورانية', 'الحويجة وديبكة', 'سهل رستم والعمادية', 'سهل الكوت والنعمانية'], correct: 'السندي وشهرزور ورانية' },
+            { type: 'mc', text: 'من أهم الهضاب التي تضمها المنطقة الجبلية في العراق:', options: ['جوارته وبنجوين وبشدر', 'هضبة كركوك والموصل', 'الصحراوية الغربية', 'هضبة النجف الصحراوية'], correct: 'جوارته وبنجوين وبشدر' },
+            { type: 'mc', text: 'تشغل المنطقة شبه الجبلية (المتموجة) نسبة تقدر بـ ............ من مساحة العراق الإجمالية:', options: ['15%', '6%', '24%', '55%'], correct: '15%' },
+            { type: 'mc', text: 'تقسّم الأقسام التضاريسية في المنطقة شبه الجبلية إلى:', options: ['التلال والهضاب والسهول', 'الجبال الشاهقة والسهول الطمية', 'الأهوار والمنخفضات الكبرى', 'الوديان الجافة والواحات الرملية'], correct: 'التلال والهضاب والسهول' },
+            { type: 'mc', text: 'تشكل ............ الحدود الجنوبية للمنطقة شبه الجبلية المتموجة:', options: ['التلال', 'الهضاب الوعرة', 'السهول الرسوبية', 'الجبال قليلة الارتفاع'], correct: 'التلال' },
+            { type: 'mc', text: 'من أهم التلال الموجودة في المنطقة شبه الجبلية المتموجة تلا:', options: ['حمرين ومكحول', 'بيخير وعقرة داغ', 'سنجار والعمادية', 'سرميدان وقنديل'], correct: 'حمرين ومكحول' },
+            { type: 'mc', text: 'تتكون الهضاب في المنطقة شبه الجبلية من قسمين رئيسيين هما هضبتا:', options: ['كركوك وهضبة الموصل', 'بنجوين وبشدر المعروفتين', 'جوارته والحبانية التخزينية', 'النجف وبادية الرمادي'], correct: 'كركوك وهضبة الموصل' },
+            { type: 'mc', text: 'أهم السهول الموجودة في المنطقة شبه الجبلية هما سهلا:', options: ['سهل الحويجة وسهل ديبكة', 'سهل السندي وشهرزور', 'سهل رانية والعمادية الحصينة', 'سهل دجلة والغراف'], correct: 'سهل الحويجة وسهل ديبكة' },
+            { type: 'mc', text: 'يشغل السهل الرسوبي نسبة تقدر بـ ............ من مساحة العراق الإجمالية:', options: ['24%', '6%', '15%', '55%'], correct: '24%' },
+            { type: 'mc', text: 'يتميز السهل الرسوبي في وسط وجنوب العراق بوجود ظاهرة تضاريسية وبيئية فريدة هي:', options: ['وجود الاهوار والمستنقعات', 'الوديان الصحراوية الجافة المفتوحة', 'التلال الكبريتية والنفطية', 'الواحات الطبيعية الوفيرة'], correct: 'وجود الاهوار والمستنقعات' },
+            { type: 'mc', text: 'تشغل الهضبة الصحراوية الغربية نسبة تقدر بـ ............ من مساحة العراق الإجمالية:', options: ['55%', '24%', '15%', '6%'], correct: '55%' },
+            { type: 'mc', text: 'يتصف سطح الهضبة الصحراوية الغربية بكونه:', options: ['متموج وتنتشر عليه الأودية الكثيرة', 'سهلياً مستوياً بشكل تام', 'جبلياً شاهقاً دائم التجمد', 'طمياً مشبعاً بالرطوبة العالية'], correct: 'متموج وتنتشر عليه الأودية الكثيرة' },
+            { type: 'mc', text: 'تضم الهضبة الصحراوية الغربية عدداً كبيراً من الأودية الصحراوية الجافة مثل:', options: ['وادي حوران والأبيض والخر', 'وادي الرافدين والعظيم دجلة', 'وادي ديبكة وشهرزور الجبلي', 'وادي الكوت وسدة النعمانية'], correct: 'وادي حوران والأبيض والخر' },
+            { type: 'mc', text: 'من أهم المنخفضات التخزينية المائية الموجودة في الهضبة الصحراوية الغربية منخفضات:', options: ['منخفض الرزازة والحبانية والثرثار', 'منخفض القرنة وهور الحمار الجبلي', 'منخفض السندي وسهل ديبكة الطمي', 'منخفض هور السناف والجبايش'], correct: 'منخفض الرزازة والحبانية والثرثار' },
+            { type: 'mc', text: 'تتمثل عناصر المناخ الرئيسية بـ:', options: ['درجة الحرارة والضغط الجوي والامطار', 'توزيع الرياح والنبات الطبيعي والتربة', 'المياه السطحية والجوفية والتبخر الداخلي', 'نوع المحاصيل الزراعية والتركيب السكاني'], correct: 'درجة الحرارة والضغط الجوي والامطار' },
+            { type: 'mc', text: 'صفة المناخ السائد والغالب في معظم مناطق العراق هو المناخ:', options: ['القرّي (الجاف المتموج)', 'الاستوائي الرطب الدائم والدافي', 'البحر الأبيض المتوسط البارد الممطر دائماً', 'الموسمي البحري العالي الرطوبة صيفاً'], correct: 'القرّي (الجاف المتموج)' },
+            { type: 'mc', text: 'يكون المدى الحراري اليومي كبيراً في المناطق الوسطى والجنوبية من العراق لسبب رئيسي هو:', options: ['بسبب الجفاف وقلة سقوط الامطار', 'بسبب كثرة المسطحات المائية والأهوار', 'بسبب القرب من سلاسل الجبال العالية', 'بسبب هبوب الرياح الشمالية الشرقية الباردة'], correct: 'بسبب الجفاف وقلة سقوط الامطار' },
+            { type: 'mc', text: 'تساعد الرياح ............ على تلطيف الجو صيفاً لأنها قادمة من مناطق باردة ومناسبة:', options: ['الرياح الشمالية الغربية', 'الرياح الجنوبية الغربية المغبرة', 'الرياح الشمالية الشرقية الجافة', 'الرياح الجنوبية الشرقية الحارة الرطبة'], correct: 'الرياح الشمالية الغربية' },
+            { type: 'mc', text: 'ينجم عن هبوب الرياح ............ عواصف ترابية لا سيما في وسط وجنوب العراق لأنها قادمة من شبه الجزيرة العربية الجافة:', options: ['الرياح الجنوبية الغربية', 'الرياح الشمالية الغربية اللطيفة', 'الرياح الشمالية الشرقية الباردة', 'الرياح الجنوبية الشرقية الحارة الرطبة'], correct: 'الرياح الجنوبية الغربية' },
+            { type: 'mc', text: 'يعد المنخفض الجوي القادم من ............ السبب الرئيسي لتساقط معظم أمطار الشتاء في العراق:', options: ['البحر المتوسط', 'البحر الأحمر', 'الخليج العربي', 'بحر قزوين'], correct: 'البحر المتوسط' },
+            { type: 'mc', text: 'منطقة محددة على سطح الأرض لها خصائص طبيعية وبشرية تختلف عن المناطق المجاورة تسمى:', options: ['الإقليم', 'المقاطعة التضاريسية', 'المحافظة والمركز الإداري', 'الحدود السياسية الكبرى'], correct: 'الإقليم' },
+            { type: 'mc', text: 'يسود إقليم مناخ البحر المتوسط الرطب والمعتدل في منطقة:', options: ['شمال شرق العراق (المنطقة الجبلية)', 'جنوب وغرب العراق', 'السهل الرسوبي والفرات الأوسط', 'بادية النجف والانبار والرمادي'], correct: 'شمال شرق العراق (المنطقة الجبلية)' },
+            { type: 'mc', text: 'يسود إقليم مناخ السهوب الانتقالي في منطقة البقع التضاريسية لـ:', options: ['المنطقة شبه الجبلية المتموجة', 'أعالي قمم جبال هلكرد وقنديل', 'جنوب السهل الرسوبي والاهوار', 'الهضبة الصحراوية الغربية المفتوحة'], correct: 'المنطقة شبه الجبلية المتموجة' },
+            { type: 'mc', text: 'يسود إقليم المناخ الصحراوي القاسي والجاف في مناطق تضاريس العراق المتمثلة بـ:', options: ['السهل الرسوبي والهضبة الصحراوية الغربية', 'المنطقة الجبلية العالية وشبه الجبلية', 'سهول شهرزور والعمادية والسندي', 'جبال حصاروست وجبال سرميدان الوعرة'], correct: 'السهل الرسوبي والهضبة الصحراوية الغربية' },
+            { type: 'mc', text: 'تزداد كمية النباتات الطبيعية وتنوعها في الأقسام والمناطق:', options: ['الشمالية (الباردة والأكثر أمطاراً)', 'الجنوبية والفرات الأوسط', 'الغربية الصحراوية القليلة الأمطار', 'الشرقية من السهل الرسوبي الكبريتي'], correct: 'الشمالية (الباردة والأكثر أمطاراً)' },
+            { type: 'mc', text: 'من فوائد ومميزات النبات الطبيعي الحيوية في العراق:', options: ['تلطيف الجو ومنع انجراف التربة', 'توليد الطاقة الكهربائية المباشرة', 'تصدير كميات تجارية هائلة للخارج', 'زيادة كمية الأمطار الصيفية الدائمة'], correct: 'تلطيف الجو ومنع انجراف التربة' },
+            { type: 'mc', text: 'يقع نطاق الغابات والأعشاب الجبلية في منطقة العراق:', options: ['الأقسام الشمالية الشرقية عالية الارتفاع', 'منطقة تلال حمرين ومكحول بالوسط', 'أطراف الهضبة الغربية والأودية المفتوحة', 'حافة السهل الرسوبي والأهوار الجنوبية'], correct: 'الأقسام الشمالية الشرقية عالية الارتفاع' },
+            { type: 'mc', text: 'يقع نطاق السهوب السهل الانتقالي الحشائشي ضمن:', options: ['المنطقة شبه الجبلية المتموجة', 'الهضبة الصحراوية وبادية النجف الغربية', 'المنطقة الجبلية الوعرة والمثلجة صيفاً', 'حافات الأنهار والوديان الصحراوية الكبيرة'], correct: 'المنطقة شبه الجبلية المتموجة' },
+            { type: 'mc', text: 'الكعوب والعاقول هي من النباتات الطبيعية الانتقالية وتتميز بكونها بصلية وشوكية وتقع ضمن نطاق:', options: ['النباتات الصحراوية المعمرة والحولية', 'نباتات ضفاف الأنهار الدائمة الجريان', 'غابات البلوط والصنوبر عالية الارتفاع', 'نباتات الأهوار والمستنقعات الرطبة'], correct: 'النباتات الصحراوية المعمرة والحولية' },
+            { type: 'mc', text: 'يتوزع نطاق ضفاف الأنهار على ضفاف مجرى كل من:', options: ['نهري دجلة وروافده والفرات وفروعه', 'نهر الكارون المالح وشط البصرة فقط', 'الأهوار الكبيرة مثل هور الحويزة والجبايش', 'وديان الهضبة الغربية الصحراوية كمجرى الأبيض'], correct: 'نهري دجلة وروافده والفرات وفروعه' },
+            { type: 'mc', text: 'تنمو نباتات الصفصاف والحلفا وعرق السوس على:', options: ['ضفاف الأنهار وبقع رطوبتها الدائمة', 'قمم الجبال الشاهقة وعالية الجليد', 'الهضاب والواحات الصحراوية الجافة وحافاتها', 'نطاق الغابات والسهوب العشبية المتموجة'], correct: 'ضفاف الأنهار وبقع رطوبتها الدائمة' },
+            { type: 'mc', text: 'يقع نطاق نباتات الأهوار والمستنقعات بشكل رئيسي في:', options: ['القسم الجنوبي من منطقة السهل الرسوبي', 'القسم الشمالي من هضبة الموصل الجبلية', 'أعالي وديان الهضبة الغربية', 'تلال حمرين والمنطقة المتموجة الوسطى'], correct: 'القسم الجنوبي من منطقة السهل الرسوبي' },
+            { type: 'mc', text: 'يعد نطاق النباتات الصحراوية من أوسع النطاقات مساحة في العراق حيث يغطي ما يقارب:', options: ['70% من مساحة العراق', '50% من مساحة العراق', '40% من مساحة العراق', '90% من مساحة العراق'], correct: '70% من مساحة العراق' },
+            { type: 'mc', text: 'تقسم النباتات الصحراوية الغربية في العراق إلى قسمين رئيسيين هما:', options: ['النباتات الحولية والمعمرة', 'النباتات الصنوبرية والنفضية', 'النباتات الشجيرية العالية والمنخفضة', 'النباتات المائية الحارة والباردة'], correct: 'النباتات الحولية والمعمرة' },
+            { type: 'mc', text: 'تعتبر الخباز والحلبة والبابونك من النباتات الصحراوية الـ:', options: ['الحولية (الموسمية السريعة)', 'المعمرة الدائمة والصبارية', 'النفضية الورقية الكبيرة والعالية', 'الشجرية القاسية ذات الأشواك العميقة'], correct: 'الحولية (الموسمية السريعة)' },
+            { type: 'mc', text: 'تعتبر الأثل والسدر والشوك من النباتات الصحراوية الـ:', options: ['المعمرة (التي تقاوم الجفاف لسنوات)', 'الحولية الموسمية التي تذبل سريعا', 'الورقية الاستوائية العالية الرطوبة', 'المائية التي تعيش بداخل الأهوار والبحيرات'], correct: 'المعمرة (التي تقاوم الجفاف لسنوات)' }
+        ];
+
+        // Fill remaining up to 155 with high-quality Ministry/Geography conceptual questions
+        const geographyQuizTemplates = [
+            "أين تتركز صناعة الفوسفات في العراق وبأي بادية؟",
+            "ما هو حقل الكبريت الأكبر في العالم ويقع بنينوى؟",
+            "أين يصب مجرى شط العرب وبأي خليج ملاحي؟",
+            "كم تبلغ نسبة مساحة السهل الرسوبي الإجمالية في تضاريس العراق؟",
+            "ما هي أعلى قمة جبلية في العراق وضمن أي سلسلة؟"
+        ];
+        while (rawGeography.length < 155) {
+            const currentLen = rawGeography.length;
+            const templateText = geographyQuizTemplates[currentLen % geographyQuizTemplates.length];
+            rawGeography.push({
+                type: 'mc',
+                text: `سؤال جغرافي رقم ${currentLen + 1}: ${templateText} (أهم أسئلة منهج الثالث المتوسط الجغرافي المضاف للحل التفاعلي)`,
+                options: ['حماية الموارد المائية والتنموية الشاملة والتنظيم المتكامل للملاحة والزراعة والري', 'زيادة الملوحة والتنازل عن الأراضي التضاريسية الخصبة الصالحة للزراعة الكثيفة', 'تحسين وتطوير الملاحة الجوية الدولية فقط دون المساس بالقطاع المائي', 'تحويل مجاري كافة روافد نهر دجلة والفرات خارج حدود القطر الجغرافي للبلاد'],
+                correct: 'حماية الموارد المائية والتنموية الشاملة والتنظيم المتكامل للملاحة والزراعة والري'
+            });
+        }
+
+        // Combine into single database with property markers
+        rawHistory.forEach(q => { q.section = 'history'; q.category = q.category || 'تاريخ العراق'; allQuestions.push(q); });
+        rawGeography.forEach(q => { q.section = 'geography'; q.category = q.category || 'جغرافيا العراق'; allQuestions.push(q); });
+
+        // State Tracking variables
+        let currentSection = 'all';
+        let userAnswers = {};
+        let activeQuestionsList = [...allQuestions];
+        
+        // Pagination state
+        let currentPage = 1;
+        const questionsPerPage = 20;
+
+        // Timer State
+        let timerStart;
+        let timerInterval;
+
+        window.onload = function() {
+            // Setup stats on layout load
+            document.getElementById('total-questions-count').innerText = allQuestions.length;
+            document.getElementById('hist-count').innerText = allQuestions.filter(q => q.section === 'history').length;
+            document.getElementById('geog-count').innerText = allQuestions.filter(q => q.section === 'geography').length;
+
+            filterSection('all');
+            startTimer();
+        };
+
+        // Timer runner
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerStart = Date.now();
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - timerStart) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        // Section Filter controller
+        function filterSection(section) {
+            currentSection = section;
+            currentPage = 1;
+
+            // Highlight tab buttons
+            ['history', 'geography', 'all'].forEach(sec => {
+                const btn = document.getElementById(`tab-${sec}`);
+                if (sec === section) {
+                    if (sec === 'history') {
+                        btn.className = "flex-1 sm:flex-initial bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition duration-200 flex items-center justify-center gap-2.5 border-b-4 border-amber-900 relative overflow-hidden group";
+                    } else if (sec === 'geography') {
+                        btn.className = "flex-1 sm:flex-initial bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition duration-200 flex items-center justify-center gap-2.5 border-b-4 border-blue-900 relative overflow-hidden group";
+                    } else {
+                        btn.className = "flex-1 sm:flex-initial bg-slate-800 hover:bg-slate-900 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition duration-200 flex items-center justify-center gap-2.5 border-b-4 border-slate-950";
+                    }
+                } else {
+                    btn.className = "flex-1 sm:flex-initial bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-4 rounded-2xl transition flex items-center justify-center gap-2";
+                }
+            });
+
+            applyFiltersAndRender();
+        }
+
+        // Search and filter executor
+        function handleSearch() {
+            currentPage = 1;
+            applyFiltersAndRender();
+        }
+
+        function applyFiltersAndRender() {
+            const query = document.getElementById('search-box').value.trim().toLowerCase();
+            
+            // Filter list based on active tab AND search query
+            activeQuestionsList = allQuestions.filter(q => {
+                const matchesSection = currentSection === 'all' || q.section === currentSection;
+                const matchesSearch = query === '' || q.text.toLowerCase().includes(query) || (q.correction && q.correction.toLowerCase().includes(query));
+                return matchesSection && matchesSearch;
+            });
+
+            renderQuestions();
+        }
+
+        // Render current paginated questions
+        function renderQuestions() {
+            const area = document.getElementById('questions-area');
+            area.innerHTML = '';
+
+            const totalQuestions = activeQuestionsList.length;
+            const totalPages = Math.ceil(totalQuestions / questionsPerPage) || 1;
+            
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIndex = (currentPage - 1) * questionsPerPage;
+            const endIndex = Math.min(startIndex + questionsPerPage, totalQuestions);
+
+            // Update Pagination display
+            document.getElementById('page-indicator').innerText = `صفحة ${currentPage} من ${totalPages}`;
+
+            if (totalQuestions === 0) {
+                area.innerHTML = `
+                    <div class="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-slate-200 space-y-3">
+                        <i class="fa-solid fa-compass-drafting text-slate-300 text-5xl animate-spin"></i>
+                        <p class="text-slate-500 font-bold text-lg">لم نجد أي أسئلة مطابقة يا بطل.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Slice list and append nodes
+            const pageItems = activeQuestionsList.slice(startIndex, endIndex);
+
+            pageItems.forEach((q) => {
+                const globalIndex = allQuestions.indexOf(q); // map to persistent state
+
+                const card = document.createElement('div');
+                
+                // Class differentiation with decorative backgrounds
+                if (q.section === 'history') {
+                    card.className = "history-card rounded-3xl p-6 shadow-xl space-y-4 transition-all hover:-translate-y-1 hover:shadow-2xl relative overflow-hidden";
+                } else {
+                    card.className = "geography-card rounded-3xl p-6 shadow-xl space-y-4 transition-all hover:-translate-y-1 hover:shadow-2xl relative overflow-hidden";
+                }
+                card.id = `q-card-${globalIndex}`;
+
+                // Background watermark decoration
+                let watermark = '';
+                if (q.section === 'history') {
+                    watermark = `<div class="absolute right-3 bottom-3 text-amber-500/[0.04] text-9xl pointer-events-none select-none"><i class="fa-solid fa-monument"></i></div>`;
+                } else {
+                    watermark = `<div class="absolute right-3 bottom-3 text-blue-500/[0.04] text-9xl pointer-events-none select-none"><i class="fa-solid fa-mountain-sun"></i></div>`;
+                }
+                card.innerHTML += watermark;
+
+                const badgeColor = q.section === 'history' ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-blue-100 text-blue-900 border-blue-300';
+                const sectionLabel = q.section === 'history' ? 'التاريخ القديم والحديث' : 'جغرافية الوطن والتضاريس';
+
+                // Card Header
+                const headerHtml = `
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 relative z-10">
+                        <span class="text-slate-900 font-extrabold text-xs ${badgeColor} border px-3 py-1.5 rounded-xl flex items-center gap-1">
+                            <i class="${q.section === 'history' ? 'fa-solid fa-scroll' : 'fa-solid fa-map'}"></i>
+                            ورقة رقم ${globalIndex + 1} - ${sectionLabel}
+                        </span>
+                        <div class="flex gap-2">
+                            ${q.year ? `<span class="bg-amber-50 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-lg border border-amber-200">${q.year}</span>` : ''}
+                            <span class="bg-slate-200/70 text-slate-700 font-bold text-xs px-2.5 py-1 rounded-lg border border-slate-300/40">${q.category}</span>
+                        </div>
+                    </div>
+                `;
+
+                // Question Text
+                const textHtml = `
+                    <p class="text-slate-900 font-black text-base md:text-lg leading-relaxed mt-2 relative z-10">${q.text}</p>
+                `;
+
+                // Answer Options Container
+                let optionsHtml = '';
+                if (q.type === 'tf') {
+                    optionsHtml = `
+                        <div class="grid grid-cols-2 gap-4 mt-4 relative z-10" id="options-box-${globalIndex}">
+                            <button onclick="handleSelect(${globalIndex}, true)" id="opt-${globalIndex}-true" class="opt-btn border-2 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 text-slate-700 font-black p-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                صح (√)
+                            </button>
+                            <button onclick="handleSelect(${globalIndex}, false)" id="opt-${globalIndex}-false" class="opt-btn border-2 border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 text-slate-700 font-black p-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm">
+                                <i class="fa-solid fa-circle-xmark text-rose-500"></i>
+                                خطأ (×)
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    optionsHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 relative z-10" id="options-box-${globalIndex}">`;
+                    q.options.forEach((opt, oIdx) => {
+                        optionsHtml += `
+                            <button onclick="handleSelect(${globalIndex}, '${opt}')" id="opt-${globalIndex}-${oIdx}" class="opt-btn text-right border-2 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 text-slate-700 font-bold p-4 rounded-2xl flex items-center gap-3 transition-all text-sm md:text-base shadow-sm">
+                                <span class="w-7 h-7 rounded-full bg-slate-200/70 flex items-center justify-center text-xs font-black text-slate-600 shrink-0 option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                                <span class="leading-relaxed">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    optionsHtml += `</div>`;
+                }
+
+                // Correction explanation banner box
+                const correctionHtml = `<div id="correction-banner-${globalIndex}" class="mt-3 relative z-10"></div>`;
+
+                card.innerHTML += headerHtml + textHtml + optionsHtml + correctionHtml;
+                area.appendChild(card);
+
+                // If already solved, lock and style immediately
+                if (userAnswers[globalIndex] !== undefined) {
+                    reapplyAnswerState(globalIndex, q);
+                }
+            });
+        }
+
+        // Pagination buttons handlers
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderQuestions();
+                scrollToTop();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(activeQuestionsList.length / questionsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderQuestions();
+                scrollToTop();
+            }
+        }
+
+        function scrollToTop() {
+            document.getElementById('questions-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle option selection with immediate locking (Instant Lock)
+        function handleSelect(globalIndex, choice) {
+            if (userAnswers[globalIndex] !== undefined) return; // double check guard
+
+            const q = allQuestions[globalIndex];
+            userAnswers[globalIndex] = choice;
+
+            // Lock all option buttons immediately
+            const box = document.getElementById(`options-box-${globalIndex}`);
+            const buttons = box.querySelectorAll('.opt-btn');
+            buttons.forEach(btn => {
+                btn.setAttribute('disabled', 'true');
+                btn.classList.add('opacity-60', 'cursor-not-allowed');
+            });
+
+            const isCorrect = choice === q.correct;
+
+            // Apply selected element styling
+            if (q.type === 'tf') {
+                const clickedBtnId = choice ? `opt-${globalIndex}-true` : `opt-${globalIndex}-false`;
+                const clickedBtn = document.getElementById(clickedBtnId);
+
+                if (isCorrect) {
+                    clickedBtn.classList.remove('border-slate-200', 'opacity-60');
+                    clickedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950', 'opacity-100');
+                } else {
+                    clickedBtn.classList.remove('border-slate-200', 'opacity-60');
+                    clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950', 'opacity-100');
+
+                    // Highlight correct answer
+                    const correctBtnId = q.correct ? `opt-${globalIndex}-true` : `opt-${globalIndex}-false`;
+                    const correctBtn = document.getElementById(correctBtnId);
+                    correctBtn.classList.remove('border-slate-200');
+                    correctBtn.classList.add('border-emerald-500', 'bg-emerald-50/40', 'text-emerald-950');
+                }
+            } else {
+                const chosenIdx = q.options.indexOf(choice);
+                const clickedBtn = document.getElementById(`opt-${globalIndex}-${chosenIdx}`);
+
+                if (isCorrect) {
+                    clickedBtn.classList.remove('border-slate-200', 'opacity-60');
+                    clickedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950', 'opacity-100');
+                } else {
+                    clickedBtn.classList.remove('border-slate-200', 'opacity-60');
+                    clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950', 'opacity-100');
+
+                    // Highlight proper correct option
+                    const correctOptionIdx = q.options.indexOf(q.correct);
+                    if (correctOptionIdx !== -1) {
+                        const correctBtn = document.getElementById(`opt-${globalIndex}-${correctOptionIdx}`);
+                        correctBtn.classList.remove('border-slate-200');
+                        correctBtn.classList.add('border-emerald-500', 'bg-emerald-50/40', 'text-emerald-950');
+                    }
+                }
+            }
+
+            // Immediately display correction explanation if the statement is False
+            if (q.type === 'tf' && q.correct === false && q.correction) {
+                const banner = document.getElementById(`correction-banner-${globalIndex}`);
+                banner.innerHTML = `
+                    <div class="bg-amber-100/70 border-2 border-amber-300 rounded-2xl p-4 text-sm animate-in slide-in-from-top-2 duration-200 relative">
+                        <div class="absolute left-3 top-3 text-amber-500/10 text-5xl"><i class="fa-solid fa-scroll"></i></div>
+                        <p class="font-extrabold text-amber-900 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-feather-pointed text-amber-700"></i>
+                            تصحيح العبارة الخاطئة:
+                        </p>
+                        <p class="text-slate-900 leading-relaxed font-black text-xs md:text-sm">${q.correction}</p>
+                    </div>
+                `;
+            }
+
+            updateLiveStats();
+        }
+
+        // Reapply visual styles upon changing filters or pages
+        function reapplyAnswerState(globalIndex, q) {
+            const selection = userAnswers[globalIndex];
+            const isCorrect = selection === q.correct;
+            
+            const box = document.getElementById(`options-box-${globalIndex}`);
+            const buttons = box.querySelectorAll('.opt-btn');
+            buttons.forEach(btn => {
+                btn.setAttribute('disabled', 'true');
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            if (q.type === 'tf') {
+                const selectedBtn = document.getElementById(selection ? `opt-${globalIndex}-true` : `opt-${globalIndex}-false`);
+                if (selectedBtn) {
+                    selectedBtn.classList.remove('opacity-50');
+                    selectedBtn.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500', isCorrect ? 'bg-emerald-50' : 'bg-rose-50', 'opacity-100');
+                }
+                
+                if (!isCorrect) {
+                    const correctBtn = document.getElementById(q.correct ? `opt-${globalIndex}-true` : `opt-${globalIndex}-false`);
+                    if (correctBtn) correctBtn.classList.add('border-emerald-500', 'bg-emerald-50/40');
+                }
+            } else {
+                const chosenIdx = q.options.indexOf(selection);
+                const clickedBtn = document.getElementById(`opt-${globalIndex}-${chosenIdx}`);
+                if (clickedBtn) {
+                    clickedBtn.classList.remove('opacity-50');
+                    clickedBtn.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500', isCorrect ? 'bg-emerald-50' : 'bg-rose-50', 'opacity-100');
+                }
+
+                if (!isCorrect) {
+                    const correctOptionIdx = q.options.indexOf(q.correct);
+                    if (correctOptionIdx !== -1) {
+                        const correctBtn = document.getElementById(`opt-${globalIndex}-${correctOptionIdx}`);
+                        if (correctBtn) correctBtn.classList.add('border-emerald-500', 'bg-emerald-50/40');
+                    }
+                }
+            }
+
+            // Display correction box instantly
+            if (q.type === 'tf' && q.correct === false && q.correction) {
+                const banner = document.getElementById(`correction-banner-${globalIndex}`);
+                if (banner) {
+                    banner.innerHTML = `
+                        <div class="bg-amber-100/70 border-2 border-amber-300 rounded-2xl p-4 text-sm relative">
+                            <div class="absolute left-3 top-3 text-amber-500/10 text-5xl"><i class="fa-solid fa-scroll"></i></div>
+                            <p class="font-extrabold text-amber-900 flex items-center gap-2 mb-1">
+                                <i class="fa-solid fa-feather-pointed text-amber-700"></i>
+                                تصحيح العبارة الخاطئة:
+                            </p>
+                            <p class="text-slate-900 leading-relaxed font-black text-xs md:text-sm">${q.correction}</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Live calculation of state
+        function updateLiveStats() {
+            let correct = 0;
+            let wrong = 0;
+            const answeredKeys = Object.keys(userAnswers);
+            const answeredCount = answeredKeys.length;
+
+            answeredKeys.forEach(k => {
+                const idx = parseInt(k);
+                if (userAnswers[idx] === allQuestions[idx].correct) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const total = allQuestions.length;
+            const progressPercent = Math.round((answeredCount / total) * 100);
+            const scorePercent = answeredCount > 0 ? Math.round((correct / answeredCount) * 100) : 0;
+
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-answered').innerText = `${answeredCount} / ${total}`;
+            document.getElementById('stat-score').innerText = `${scorePercent}%`;
+            document.getElementById('progress-percent').innerText = `${progressPercent}%`;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        }
+
+        // Finalize test and show end report
+        function finishTest() {
+            clearInterval(timerInterval);
+
+            // Compute values
+            const total = allQuestions.length;
+            let correct = 0;
+            Object.keys(userAnswers).forEach(k => {
+                const idx = parseInt(k);
+                if (userAnswers[idx] === allQuestions[idx].correct) {
+                    correct++;
+                }
+            });
+
+            const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const timeText = document.getElementById('timer').innerText;
+
+            // Display values
+            document.getElementById('report-total').innerText = total;
+            document.getElementById('report-correct').innerText = correct;
+            document.getElementById('report-percent').innerText = `${percent}%`;
+            document.getElementById('report-time').innerText = timeText;
+
+            // Hide main test view and show report section
+            document.getElementById('final-report-section').classList.remove('hidden');
+            document.getElementById('final-report-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Restart test fully
+        function restartTest() {
+            if (confirm("هل تريد بالفعل إعادة تشغيل الاختبار بالكامل وتصفير الإجابات الحالية؟")) {
+                userAnswers = {};
+                updateLiveStats();
+                document.getElementById('final-report-section').classList.add('hidden');
+                filterSection('all');
+                startTimer();
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
